@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>gfreedrop: free PC games and giveaways</title>
+  <meta name="description" content="Current list of free PC games and limited-time game giveaways on Steam, Epic Games, GOG, Itch.io and more." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="gfreedrop home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v30m0 0-11-11m11 11 11-11" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="14" y="46" width="36" height="7" rx="3.5" fill="currentColor"/></svg>
+      <span>gfree<b>drop</b></span>
+    </a>
+    <span class="live"><i></i>live feed</span>
+  </header>
+
+  <section class="hero">
+    <h1>Free games,<br /><em>dropped</em> daily.</h1>
+    <p class="lede">Every PC game you can claim for free right now, from Steam, Epic, GOG, Itch.io and more. Claim them before they expire. Enjoy!</p>
+    <dl class="stats">
+      <div><dt>Active drops</dt><dd id="stat-count">—</dd></div>
+      <div><dt>Total value</dt><dd id="stat-worth">—</dd></div>
+      <div><dt>Ending in 48h</dt><dd id="stat-ending">—</dd></div>
+    </dl>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Lists">
+    <button role="tab" id="tab-drops" aria-controls="panel-drops" aria-selected="true" data-tab="drops">Drops <span>limited time</span></button>
+    <button role="tab" id="tab-f2p" aria-controls="panel-f2p" aria-selected="false" data-tab="f2p">Free to Play <span>always free</span></button>
+  </nav>
+
+  <main>
+    <section id="panel-drops" role="tabpanel" aria-labelledby="tab-drops">
+      <div class="controls">
+        <div class="chips" id="store-chips" aria-label="Filter by store"></div>
+        <div class="row">
+          <label class="search"><span class="sr-only">Search drops</span><input id="drop-search" type="search" placeholder="Search drops…" autocomplete="off" /></label>
+          <label class="select"><span class="sr-only">Type</span>
+            <select id="drop-type">
+              <option value="all">All types</option>
+              <option value="Game" selected>Full games</option>
+              <option value="DLC">DLC &amp; loot</option>
+              <option value="Early Access">Early access</option>
+            </select>
+          </label>
+          <label class="select"><span class="sr-only">Sort</span>
+            <select id="drop-sort">
+              <option value="newest">Newest</option>
+              <option value="ending">Ending soon</option>
+              <option value="value">Highest value</option>
+              <option value="popular">Most claimed</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="grid" id="drops-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-f2p" role="tabpanel" aria-labelledby="tab-f2p" hidden>
+      <div class="controls">
+        <div class="chips" id="genre-chips" aria-label="Filter by genre"></div>
+        <div class="row">
+          <label class="search"><span class="sr-only">Search free-to-play games</span><input id="f2p-search" type="search" placeholder="Search free-to-play games…" autocomplete="off" /></label>
+          <label class="select"><span class="sr-only">Sort</span>
+            <select id="f2p-sort">
+              <option value="popularity">Popular</option>
+              <option value="release-date">Newest</option>
+              <option value="alphabetical">A to Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="grid" id="f2p-grid" aria-live="polite"></div>
+      <div class="more"><button id="f2p-more" hidden>Show more</button></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data from <a href="https://www.gamerpower.com" target="_blank" rel="noopener">GamerPower</a> and <a href="https://www.freetogame.com" target="_blank" rel="noopener">FreeToGame</a>. gfreedrop isn't affiliated with any store. Always claim from the official store page.</p>
+  </footer>
+
+  <template id="drop-card">
+    <article class="card drop">
+      <a class="thumb" target="_blank" rel="noopener">
+        <img loading="lazy" alt="" width="460" height="215" />
+        <span class="store"></span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="kind"></span><span class="timer"></span></div>
+        <h3></h3>
+        <p class="desc"></p>
+        <div class="foot">
+          <div class="price"><s></s><strong>FREE</strong></div>
+          <a class="claim" target="_blank" rel="noopener">Claim →</a>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="f2p-card">
+    <article class="card f2p">
+      <a class="thumb" target="_blank" rel="noopener">
+        <img loading="lazy" alt="" width="365" height="206" />
+        <span class="store"></span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="kind"></span><span class="date"></span></div>
+        <h3></h3>
+        <p class="desc"></p>
+        <div class="foot">
+          <span class="pub"></span>
+          <a class="claim" target="_blank" rel="noopener">Play free →</a>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
